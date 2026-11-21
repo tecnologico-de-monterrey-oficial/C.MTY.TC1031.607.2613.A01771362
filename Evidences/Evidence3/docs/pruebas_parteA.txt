@@ -1,0 +1,118 @@
+
+=== HEAP (MaxHeap / MinHeap con la misma clase) ===
+[OK]    Heap vacio: size, empty, height
+          esperado: 0 si 0 | obtenido: 0 si 0
+[OK]    top() en heap vacio lanza excepcion
+          esperado: underflow_error | obtenido: underflow_error
+[OK]    pop() en heap vacio lanza excepcion
+          esperado: underflow_error | obtenido: underflow_error
+[OK]    Un elemento: top y height
+          esperado: 42 1 | obtenido: 42 1
+[OK]    Un elemento: despues de pop queda vacio
+          esperado: si | obtenido: si
+[OK]    MaxHeap conserva la propiedad de heap
+          esperado: si | obtenido: si
+[OK]    MaxHeap extrae de mayor a menor (con duplicado 5)
+          esperado: 9 8 7 5 5 3 2 1 0 | obtenido: 9 8 7 5 5 3 2 1 0
+[OK]    MinHeap extrae de menor a mayor (misma clase)
+          esperado: 0 1 2 3 5 5 7 8 9 | obtenido: 0 1 2 3 5 5 7 8 9
+[OK]    height() para n = 1,2,3,4,7,8,15,16,7301
+          esperado: 1 2 2 3 3 4 4 5 13  | obtenido: 1 2 2 3 3 4 4 5 13 
+[OK]    sift-down elige al hijo mayor (despues de pop top = 9)
+          esperado: 9 | obtenido: 9
+[OK]    sift-down elige al hijo derecho si es mayor
+          esperado: 10 si | obtenido: 10 si
+[OK]    1000 elementos ascendentes: valido y top = 1000
+          esperado: si 1000 | obtenido: si 1000
+[OK]    Contador de comparaciones de sift-up (1000 ascendentes)
+          esperado: 7987 | obtenido: 7987
+[OK]    resetComparisons()
+          esperado: 0 | obtenido: 0
+[OK]    MinHeap<string> (plantilla con otro tipo)
+          esperado: anona kiwi mango pera uva  | obtenido: anona kiwi mango pera uva 
+
+=== HEAP SORT ===
+[OK]    Arreglo vacio
+          esperado: (vacio) 0 | obtenido: (vacio) 0
+[OK]    Un elemento
+          esperado: 7 | obtenido: 7
+[OK]    Ascendente con negativos y duplicados (MinHeap)
+          esperado: -2 -2 0 3 4 4 9 15 | obtenido: -2 -2 0 3 4 4 9 15
+[OK]    Descendente (MaxHeap)
+          esperado: 15 9 4 4 3 0 -2 -2 | obtenido: 15 9 4 4 3 0 -2 -2
+[OK]    Todos iguales
+          esperado: 1 1 1 1 1 1 | obtenido: 1 1 1 1 1 1
+[OK]    2000 descendentes quedan ordenados y comparaciones <= 3 n log2 n
+          esperado: si si | obtenido: si si
+[OK]    Altura del heap con 2000 elementos
+          esperado: 11 | obtenido: 11
+
+=== BST CON CONTADOR ===
+[OK]    BST vacio: size, height, search
+          esperado: 0 0 0 0 | obtenido: 0 0 0 0
+[OK]    Un nodo: size, height, search(50)
+          esperado: 1 1 1 | obtenido: 1 1 1
+[OK]    Llave repetida incrementa contador, no crea nodo
+          esperado: 3 1 | obtenido: 3 1
+[OK]    Arbol balanceado de 7 nodos: height
+          esperado: 3 | obtenido: 3
+[OK]    search(80): contador y comparaciones (50 -> 70 -> 80)
+          esperado: 1 3 | obtenido: 1 3
+[OK]    search(65) inexistente: 0 y solo recorre una rama
+          esperado: 0 3 | obtenido: 0 3
+[OK]    Inorden ascendente con contadores
+          esperado: 20x1 30x1 40x1 50x3 60x1 70x1 80x1  | obtenido: 20x1 30x1 40x1 50x3 60x1 70x1 80x1 
+[OK]    100 llaves en orden: degenera en lista (height = n)
+          esperado: 100 100 | obtenido: 100 100
+
+=== IPs Y VALIDACIONES ===
+[OK]    Numerico: 10.14.9.200 < 10.14.100.3
+          esperado: si | obtenido: si
+[OK]    Como texto daria lo contrario (error a evitar)
+          esperado: no | obtenido: no
+[OK]    ipToString(parseIP(x)) == x
+          esperado: 10.14.9.200 | obtenido: 10.14.9.200
+[OK]    IP 0.0.0.0 y 255.255.255.255 validas
+          esperado: si si | obtenido: si si
+[OK]    IPs invalidas: 10.14.256.7 / 10.14.12 / 1.2.3.4.5 / 1..2.3 / a.b.c.d / vacia
+          esperado: no no no no no no | obtenido: no no no no no no
+[OK]    Feb 29: 2024 bisiesto si, 2025 no; Apr tiene 30
+          esperado: 29 28 30 | obtenido: 29 28 30
+[OK]    Horas: 00:00:00 y 23:59:59 validas, 25:10:03 y 12:60:00 no
+          esperado: si si no no | obtenido: si si no no
+[OK]    Registro JSON #1
+          esperado: dia imposible: Feb 30 2025 | obtenido: dia imposible: Feb 30 2025
+[OK]    Registro JSON #2
+          esperado: mes inexistente: "Set" | obtenido: mes inexistente: "Set"
+[OK]    Registro JSON #3
+          esperado: falta el campo 'ip' | obtenido: falta el campo 'ip'
+[OK]    Registro JSON #4
+          esperado: mensaje vacio | obtenido: mensaje vacio
+[OK]    Registro JSON #5
+          esperado: 'day' no es numero | obtenido: 'day' no es numero
+[OK]    Registro JSON #6
+          esperado: valido | obtenido: valido
+[OK]    Escapes \" en el mensaje
+          esperado: SQL "Injection" | obtenido: SQL "Injection"
+[OK]    Linea que no es JSON
+          esperado: no | obtenido: no
+
+=== ORDEN DE REGISTROS (IP, fecha, hora, mensaje) ===
+[OK]    IP menor numericamente va primero aunque su fecha sea posterior
+          esperado: si | obtenido: si
+[OK]    Misma IP: fecha anterior va primero (Dec 2023 < Nov 2024)
+          esperado: si | obtenido: si
+[OK]    Misma IP, fecha y hora: desempate por mensaje (A < B)
+          esperado: si no | obtenido: si no
+[OK]    Heap Sort de registros con empates
+          esperado: 10.14.9.200/Z 10.14.9.200/A 10.14.9.200/B 10.14.100.3/A  | obtenido: 10.14.9.200/Z 10.14.9.200/A 10.14.9.200/B 10.14.100.3/A 
+
+Resumen: 49 pruebas OK, 0 fallas.
+
+=== EXPERIMENTO: BST con IPs del archivo en orden de llegada vs. ordenadas ===
+IPs distintas n = 1881, ceil(log2 n) = 11
+Orden de llegada:  altura 24, comparaciones para buscar 192.168.255.156: 11
+IPs ya ordenadas:  altura 1881, comparaciones para buscar 192.168.255.156: 1881
+Conclusion: insertadas en orden, cada IP se cuelga a la derecha de la anterior y el
+BST se convierte en una lista: altura n y busqueda O(n), igual que Quick Sort con
+el pivote en un extremo de un arreglo ya ordenado (particiones n-1 / 0 -> O(n^2)).
