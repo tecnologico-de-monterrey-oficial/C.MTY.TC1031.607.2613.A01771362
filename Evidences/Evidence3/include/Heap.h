@@ -67,7 +67,62 @@ private:
             if (left >= n) break;                 // 'i' es hoja
             std::size_t best = left;
             std::size_t right = left + 1;
-            if (right
+            if (right < n && higher(data_[right], data_[left])) best = right;
+            if (!higher(data_[best], data_[i])) break;  // ya cumple la propiedad
+            swapAt(i, best);
+            i = best;
+        }
+    }
 
+public:
+    explicit Heap(Compare cmp = Compare()) : cmp_(cmp) {}
 
+    // O(log n)
+    void push(const T& value) {
+        data_.push_back(value);
+        siftUp(data_.size() - 1);
+    }
 
+    // O(1). Lanza std::underflow_error si esta vacio.
+    const T& top() const {
+        if (data_.empty()) throw std::underflow_error("top() en heap vacio");
+        return data_[0];
+    }
+
+    // O(log n). Lanza std::underflow_error si esta vacio.
+    void pop() {
+        if (data_.empty()) throw std::underflow_error("pop() en heap vacio");
+        data_[0] = data_.back();
+        data_.pop_back();
+        if (!data_.empty()) siftDown(0);
+    }
+
+    std::size_t size() const { return data_.size(); }
+    bool empty() const { return data_.empty(); }
+
+    // Altura en niveles: 0 si esta vacio, 1 con un solo nodo, floor(log2 n) + 1 en general.
+    // Un heap siempre es un arbol completo, por eso la altura solo depende de n. O(log n)
+    int height() const {
+        int h = 0;
+        for (std::size_t n = data_.size(); n > 0; n /= 2) ++h;
+        return h;
+    }
+
+    unsigned long long comparisons() const { return comparisons_; }
+    void resetComparisons() { comparisons_ = 0; }
+
+    // Verifica la propiedad de heap (solo para pruebas). No cuenta comparaciones.
+    bool isValid() const {
+        for (std::size_t i = 1; i < data_.size(); ++i)
+            if (cmp_(data_[i], data_[(i - 1) / 2])) return false;
+        return true;
+    }
+};
+
+template <typename T>
+using MaxHeap = Heap<T, MayorPrimero>;
+
+template <typename T>
+using MinHeap = Heap<T, MenorPrimero>;
+
+#endif
