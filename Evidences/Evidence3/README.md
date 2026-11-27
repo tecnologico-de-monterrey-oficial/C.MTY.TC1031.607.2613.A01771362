@@ -82,10 +82,9 @@ Entradas inválidas (texto, opciones fuera de rango, IP mal escrita, fin de entr
 
 Se usó Claude (Anthropic) como tutor. Yo escribí cada archivo en mi repositorio, lo compilé, corrí `tests.cpp` (49/49 pruebas) y estudié cada parte (sift-up, sift-down, comparación numérica de IPs, top 10 y altura del BST) para poder explicarla en el video, en caso de fallas se consultó para buscar posibles errores y poder implementar correctamente los algoritmos
 
-Caso en que la IA me guío mal en `tests.cpp` al tener varios errores sugirió como solución `str(t.search(5, comps)) + " " + str(comps)` en una sola expresión. C++ no garantiza el orden en que se evalúan los operandos de `+`, así que `comps` se leyó **antes** de la búsqueda y la prueba falló (esperado 0, obtenido 99). Se detectó porque la prueba marcó FALLA; se corrigió guardando primero el resultado de `search` y leyendo `comps` después.
+Caso en que la IA me guío mal en `tests.cpp` al tener varios errores sugirió como soluci `str(t.search(5, comps)) + " " + str(comps)` en una sola expresión. C++ no garantiza el orden en que se evalúan los operandos de `+`, así que `comps` se leyó **antes** de la búsqueda y la prueba falló (esperado 0, obtenido 99). Se detectó porque la prueba marcó FALLA; se corrigió guardando primero el resultado de `search` y leyendo `comps` después.
 
 ## Video explicativo
 
 **Enlace:** 
 
-Contenido (3–5 min, sin cortes): ejecución de las opciones 1 a 4 y explicación de (a) el sift-down, (b) la comparación numérica de IPs, (c) el top 10 con BST + Heap, (d) la altura del BST con IPs ordenadas.
