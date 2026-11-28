@@ -87,4 +87,6 @@ Caso en que la IA me guío mal en `tests.cpp` al tener varios errores sugirió c
 ## Video explicativo
 
 **Enlace:** 
+https://youtu.be/SQHsGWfhT8Y
+
 
