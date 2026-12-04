@@ -1,0 +1,12 @@
+
+==================================================
+Comparacion de funciones hash (28 matriculas, sin bajas)
+==================================================
+Funcion                                       m    Vacias  Lista mas larga  Bloque mas largo  Prom. encad.  Prom. sondeo
+h(k) = numero mod m                           31   14      4                26                1.54          2.82
+h(k) = numero mod m                           67   42      2                4                 1.11          1.18
+Polinomial base 31 (con la A)                 31   21      7                28                2.54          10.68
+Polinomial base 31 (con la A)                 67   42      2                6                 1.11          1.11
+La mia (fmix64 de MurmurHash3, luego mod m)   31   10      2                21                1.25          3.18
+La mia (fmix64 de MurmurHash3, luego mod m)   67   45      2                5                 1.21          1.39
+(Vacias y lista mas larga: encadenamiento. Bloque mas largo: sondeo lineal.)
