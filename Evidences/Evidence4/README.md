@@ -1,4 +1,4 @@
-# Evidencia 4 – Rutas entre ciudades de Europa (TC1031)
+# Evidencia 4 – Rutas entre ciudades de Europa
 
 Aplicación en C++ que lee `EuropeCities2026.csv`, valida los renglones, construye un grafo dirigido y ponderado y calcula la ruta más corta (km) y la más rápida (tiempo) en tren y en carro con Dijkstra.
 
@@ -215,6 +215,18 @@ Dijkstra  : push 82, pop 80, pop descartados 2, relajaciones 81
 
 Resumen
                            Distancia      Tiempo  Tramos
+--------------------------------------------------------
+Tren  - mas corta           4,691 km     63:50 h      15
+Tren  - mas rapida          5,642 km     46:51 h      14
+Carro - mas corta           5,207 km     55:57 h      11
+Carro - mas rapida          5,207 km     55:57 h      11
+
+En tren, la ruta mas corta y la mas rapida son DIFERENTES: la mas corta ahorra 951 km, pero la mas rapida ahorra 16:59 h.
+En carro, la ruta mas corta y la mas rapida son la MISMA.
+
+Tu prediccion contra el resultado:
+  Misma ruta corta y rapida: predijiste "no"; resultado: son diferentes en al menos un medio (acertaste)
+  Medio mas rapido: predijiste "carro"; resultado: tren (46:51 h) (no coincide)
 ```
 
 ### 2. Barcelona → Sevilla
@@ -259,6 +271,18 @@ Dijkstra  : push 18, pop 9, pop descartados 1, relajaciones 17
 
 Resumen
                            Distancia      Tiempo  Tramos
+--------------------------------------------------------
+Tren  - mas corta             550 km      5:40 h       1
+Tren  - mas rapida          1,099 km      5:20 h       2
+Carro - mas corta             994 km      9:49 h       1
+Carro - mas rapida            994 km      9:49 h       1
+
+En tren, la ruta mas corta y la mas rapida son DIFERENTES: la mas corta ahorra 549 km, pero la mas rapida ahorra 0:20 h.
+En carro, la ruta mas corta y la mas rapida son la MISMA.
+
+Tu prediccion contra el resultado:
+  Misma ruta corta y rapida: predijiste "no"; resultado: son diferentes en al menos un medio (acertaste)
+  Medio mas rapido: predijiste "tren"; resultado: tren (5:20 h) (acertaste)
 ```
 
 ### 3. Sevilla → Barcelona
@@ -305,6 +329,18 @@ Dijkstra  : push 13, pop 10, pop descartados 0, relajaciones 12
 
 Resumen
                            Distancia      Tiempo  Tramos
+--------------------------------------------------------
+Tren  - mas corta             550 km      5:40 h       1
+Tren  - mas rapida          1,099 km      5:05 h       2
+Carro - mas corta             993 km     10:16 h       1
+Carro - mas rapida          1,056 km      9:20 h       2
+
+En tren, la ruta mas corta y la mas rapida son DIFERENTES: la mas corta ahorra 549 km, pero la mas rapida ahorra 0:35 h.
+En carro, la ruta mas corta y la mas rapida son DIFERENTES: la mas corta ahorra 63 km, pero la mas rapida ahorra 0:56 h.
+
+Tu prediccion contra el resultado:
+  Misma ruta corta y rapida: predijiste "si"; resultado: son diferentes en al menos un medio (no coincide)
+  Medio mas rapido: predijiste "carro"; resultado: tren (5:05 h) (no coincide)
 ```
 
 ### 4. Madrid → Dubrovnik
@@ -345,6 +381,17 @@ Dijkstra  : push 66, pop 58, pop descartados 1, relajaciones 65
 
 Resumen
                            Distancia      Tiempo  Tramos
+--------------------------------------------------------
+Tren  - mas corta           sin ruta
+Tren  - mas rapida          sin ruta
+Carro - mas corta           2,719 km     32:22 h      10
+Carro - mas rapida          2,719 km     32:22 h      10
+
+En carro, la ruta mas corta y la mas rapida son la MISMA.
+
+Tu prediccion contra el resultado:
+  Misma ruta corta y rapida: predijiste "no"; resultado: son la misma en cada medio con ruta (no coincide)
+  Medio mas rapido: predijiste "carro"; resultado: carro (32:22 h) (acertaste)
 ```
 
 ### 5. Madrid → Reykjavik
@@ -379,6 +426,15 @@ Dijkstra  : push 83, pop 83, pop descartados 1, relajaciones 82
 
 Resumen
                            Distancia      Tiempo  Tramos
+--------------------------------------------------------
+Tren  - mas corta           sin ruta
+Tren  - mas rapida          sin ruta
+Carro - mas corta           sin ruta
+Carro - mas rapida          sin ruta
+
+
+Tu prediccion contra el resultado:
+  No existe ninguna ruta entre estas ciudades, ni en tren ni en carro.
 ```
 
 ### 6. Ciudad que solo aparece en un renglón inválido: Geneva
@@ -434,6 +490,18 @@ Dijkstra  : push 9, pop 5, pop descartados 0, relajaciones 8
 
 Resumen
                            Distancia      Tiempo  Tramos
+--------------------------------------------------------
+Tren  - mas corta             619 km      5:50 h       2
+Tren  - mas rapida            625 km      2:45 h       1
+Carro - mas corta             623 km      7:11 h       1
+Carro - mas rapida            699 km      7:08 h       2
+
+En tren, la ruta mas corta y la mas rapida son DIFERENTES: la mas corta ahorra 6 km, pero la mas rapida ahorra 3:05 h.
+En carro, la ruta mas corta y la mas rapida son DIFERENTES: la mas corta ahorra 76 km, pero la mas rapida ahorra 0:03 h.
+
+Tu prediccion contra el resultado:
+  Misma ruta corta y rapida: predijiste "si"; resultado: son diferentes en al menos un medio (no coincide)
+  Medio mas rapido: predijiste "tren"; resultado: tren (2:45 h) (acertaste)
 ```
 
 ## Experimento B.3
@@ -454,4 +522,5 @@ Predicción: lista más larga de 3 con la polinomial y de 10 con el primer cará
 
 ## Video
 
-Enlace: _____
+Enlace: https://youtu.be/LPKw-QFNZbw
+
